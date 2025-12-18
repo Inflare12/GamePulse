@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GamePulse</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:radial-gradient(circle at top,#0b1025,#050712);
+    color:white;
+}
+
+/* HEADER */
+header{
+    padding:20px 10%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:1.8rem;
+    font-weight:bold;
+    background:linear-gradient(90deg,#00ffff,#7b2cff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:600;
+}
+
+nav a:hover{
+    color:#00ffff;
+}
+
+/* HERO */
+.hero{
+    min-height:80vh;
+    display:flex;
+    align-items:center;
+    padding:0 10%;
+    gap:60px;
+}
+
+.hero img{
+    width:100%;
+    max-width:520px;
+}
+
+.hero-text{
+    flex:1;
+}
+
+.hero-text h1{
+    font-size:3.2rem;
+    background:linear-gradient(90deg,#00ffff,#7b2cff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.hero-text p{
+    margin:20px 0;
+    font-size:1.1rem;
+    opacity:0.85;
+}
+
+/* BUTTON */
+.explore-btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:14px 32px;
+    background:#00ffff;
+    color:#000;
+    border-radius:30px;
+    font-weight:bold;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.explore-btn:hover{
+    background:#7b2cff;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎮 GamePulse</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="updates.html">Updates</a>
+        <a href="events.html">Events</a>
+        <a href="upcoming.html">Upcoming</a>
+        <a href="prices.html">Prices</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <img src="gamepulse-art.png" alt="Gaming Art">
+
+    <div class="hero-text">
+        <h1>GamePulse</h1>
+        <p>
+            Your ultimate hub for gaming updates, live events,
+            upcoming releases, and prices — all in one place.
+        </p>
+
+        <!-- ✅ FIXED BUTTON -->
+        <a href="explore.html" class="explore-btn">
+            Explore Games
+        </a>
+    </div>
+</section>
+
+</body>
+</html>

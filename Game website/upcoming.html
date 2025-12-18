@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GamePulse | Upcoming Games & Events</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:#0f0f1a;
+    color:white;
+}
+
+/* HEADER */
+header{
+    padding:20px 10%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+header h1{
+    font-size:1.8rem;
+    background:linear-gradient(90deg,#00ffff,#7b2cff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#00ffff;
+}
+
+/* SECTION TITLE */
+.section-title{
+    padding:40px 10% 10px;
+    font-size:2rem;
+    color:#00ffff;
+}
+
+/* CARDS GRID */
+.grid{
+    padding:30px 10%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:30px;
+}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.5);
+    transform:translateY(40px) scale(0.9);
+    opacity:0;
+    transition:all 0.6s ease;
+}
+
+.card.show{
+    transform:translateY(0) scale(1);
+    opacity:1;
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+.card h2{
+    color:#00ffff;
+    margin-bottom:8px;
+}
+
+.card p{
+    font-size:0.95rem;
+    opacity:0.85;
+}
+
+.badge{
+    display:inline-block;
+    margin-top:10px;
+    padding:6px 14px;
+    border-radius:20px;
+    background:#7b2cff;
+    font-size:0.85rem;
+}
+
+/* FOOTER */
+footer{
+    margin-top:60px;
+    padding:30px;
+    text-align:center;
+    background:#03030a;
+    color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <h1>GamePulse</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="updates.html">Updates</a>
+        <a href="upcoming.html">Upcoming</a>
+        <a href="events.html">Events</a>
+        <a href="prices.html">Prices</a>
+    </nav>
+</header>
+
+<!-- UPCOMING GAMES -->
+<h2 class="section-title">🎮 Upcoming Games</h2>
+
+<section class="grid">
+
+    <div class="card">
+        <img src="assets\images\gta 6.webp">
+        <h2>GTA VI</h2>
+        <p>Release: 2025<br>Platform: PS5, Xbox Series X</p>
+        <span class="badge">Expected ₹5,999</span>
+    </div>
+
+    <div class="card">
+        <img src="assets\images\assasin creed.webp">
+        <h2>Assassin’s Creed Red</h2>
+        <p>Release: 2025<br>Platform: PC, Console</p>
+        <span class="badge">Expected ₹4,999</span>
+    </div>
+
+    <div class="card">
+        <img src="assets\images\cod 2026.webp">
+        <h2>Call of Duty 2026</h2>
+        <p>Release: 2026<br>Platform: PC, Console</p>
+        <span class="badge">Expected ₹4,499</span>
+    </div>
+
+</section>
+
+<!-- LIVE / FUTURE EVENTS -->
+<h2 class="section-title">🔥 Live & Future Events</h2>
+
+<section class="grid">
+
+    <div class="card">
+        <img src="assets\images\fornite.webp">
+        <h2>Fortnite Chapter Event</h2>
+        <p>Date: December 2025<br>Huge map changes & story finale.</p>
+        <span class="badge">LIVE SOON</span>
+    </div>
+
+    <div class="card">
+        <img src="assets\images\mob vote.jpg">
+        <h2>Minecraft Mob Vote</h2>
+        <p>Date: October 2025<br>Community decides next mob.</p>
+        <span class="badge">UPCOMING</span>
+    </div>
+
+    <div class="card">
+        <img src="assets\images\valo champ.webp">
+        <h2>Valorant Champions</h2>
+        <p>Date: November 2025<br>Global esports finals.</p>
+        <span class="badge">LIVE EVENT</span>
+    </div>
+
+</section>
+
+<footer>
+    © 2025 GamePulse | Upcoming & Events 🚀
+</footer>
+
+<script>
+const cards = document.querySelectorAll('.card');
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add('show');
+        }
+    });
+},{threshold:0.2});
+
+cards.forEach(card=>observer.observe(card));
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Explore Games | GamePulse</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:#0f0f1a;
+    color:white;
+}
+
+/* HEADER */
+header{
+    padding:20px 10%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.7);
+    position:sticky;
+    top:0;
+}
+
+.logo{
+    font-size:1.6rem;
+    font-weight:bold;
+    background:linear-gradient(90deg,#00ffff,#7b2cff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+}
+
+/* SEARCH */
+.search-box{
+    padding:30px 10%;
+}
+
+.search-box input{
+    width:100%;
+    padding:14px 20px;
+    border-radius:30px;
+    border:none;
+    outline:none;
+    font-size:1rem;
+}
+
+/* GAMES GRID */
+.games{
+    padding:20px 10%;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+
+.game-card{
+    background:rgba(255,255,255,0.08);
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.6);
+    transition:0.3s;
+}
+
+.game-card:hover{
+    transform:translateY(-5px);
+}
+
+.game-card img{
+    width:100%;
+    height:140px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:12px;
+}
+
+.game-card h3{
+    font-size:1.2rem;
+}
+
+.price{
+    margin-top:8px;
+    font-weight:bold;
+    color:#00ffff;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">GamePulse</div>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="explore.html">Explore</a>
+    </nav>
+</header>
+
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search games...">
+</div>
+
+<section class="games" id="gamesList">
+
+    <!-- GAME CARD -->
+    <div class="game-card">
+        <img src="assets\images\Mincraft.avif">
+        <h3>Minecraft</h3>
+        <div class="price">₹2,499</div>
+    </div>
+
+    <div class="game-card">
+        <img src="assets\images\Gta5.jpg">
+        <h3>GTA V</h3>
+        <div class="price">₹2,999</div>
+    </div>
+
+    <div class="game-card">
+        <img src="assets\images\fornite.webp">
+        <h3>Fortnite</h3>
+        <div class="price">Free</div>
+    </div>
+
+    <div class="game-card">
+        <img src="assets\images\cyberpunk.webp">
+        <h3>Cyberpunk 2077</h3>
+        <div class="price">₹3,499</div>
+    </div>
+
+</section>
+
+<script>
+const searchInput = document.getElementById("searchInput");
+const cards = document.querySelectorAll(".game-card");
+
+searchInput.addEventListener("input", ()=>{
+    const value = searchInput.value.toLowerCase();
+    cards.forEach(card=>{
+        card.style.display =
+            card.innerText.toLowerCase().includes(value) ? "block" : "none";
+    });
+});
+</script>
+
+</body>
+</html>
